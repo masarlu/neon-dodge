@@ -1,0 +1,128 @@
+:root {
+    --bg-color: #050505;
+    --neon-primary: #00f2ff;
+    --neon-secondary: #ff00ea;
+    --neon-glow: 0 0 10px rgba(0, 242, 255, 0.7), 0 0 20px rgba(0, 242, 255, 0.4);
+    --neon-glow-secondary: 0 0 10px rgba(255, 0, 234, 0.7), 0 0 20px rgba(255, 0, 234, 0.4);
+    --text-color: #ffffff;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, #111 0%, #000 100%);
+}
+
+#gameCanvas {
+    display: block;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 2rem;
+}
+
+#title {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.5rem;
+    color: var(--neon-primary);
+    text-shadow: var(--neon-glow);
+    margin-bottom: 0.5rem;
+    animation: title-flicker 3s infinite;
+}
+
+#score-container {
+    font-size: 1.5rem;
+    letter-spacing: 0.2rem;
+    color: #fff;
+}
+
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: auto;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 3rem;
+    border-radius: 1rem;
+    border: 2px solid var(--neon-primary);
+    box-shadow: var(--neon-glow);
+    backdrop-filter: blur(10px);
+}
+
+.overlay h2 {
+    font-size: 2.5rem;
+    color: var(--neon-secondary);
+    text-shadow: var(--neon-glow-secondary);
+    margin-bottom: 1rem;
+}
+
+.overlay p {
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+button {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--neon-primary);
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    box-shadow: var(--neon-glow);
+    transition: all 0.3s ease;
+    letter-spacing: 0.1rem;
+}
+
+button:hover {
+    background: var(--neon-primary);
+    color: black;
+    box-shadow: 0 0 30px var(--neon-primary);
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes title-flicker {
+    0%, 90%, 100% { opacity: 1; }
+    92% { opacity: 0.8; }
+    94% { opacity: 1; }
+    96% { opacity: 0.7; }
+    98% { opacity: 1; }
+}
